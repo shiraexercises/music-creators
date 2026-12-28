@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <!-- תמונה זמנית (placeholder) שנוצרה בקוד: רקע צבעוני ודמות פשוטה. החליפי בתמונה אמיתית בהמשך -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbc2eb"/>
+      <stop offset="1" stop-color="#a6c1ee"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" fill="url(#bg)"/>
+  <!-- הרקע: מעבר צבעים -->
+  <circle cx="100" cy="80" r="35" fill="#ffffff"/>
+  <!-- הראש -->
+  <path d="M40 180 Q100 95 160 180 Z" fill="#ffffff"/>
+  <!-- הכתפיים -->
+</svg>

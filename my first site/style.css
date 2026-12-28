@@ -1,0 +1,97 @@
+/* ============================================
+   קובץ העיצוב של האתר
+   כאן קובעים צבעים, גדלים, מיקומים ותנועה
+   ============================================ */
+
+/* איפוס בסיסי: מבטל את ההגדרות ברירת המחדל של הדפדפן */
+* {
+    margin: 0;          /* ללא רווח חיצוני */
+    padding: 0;         /* ללא רווח פנימי */
+    box-sizing: border-box; /* הרוחב כולל גם את הרווח הפנימי והמסגרת */
+}
+
+/* הגדרות לכל הדף */
+body {
+    font-family: Arial, Helvetica, sans-serif; /* סוג הגופן */
+    background: linear-gradient(135deg, #fbc2eb, #a6c1ee); /* רקע עם מעבר צבעים */
+    min-height: 100vh;  /* גובה לפחות כמו המסך כולו */
+    display: flex;      /* מאפשר למרכז את הכרטיס */
+    align-items: center;    /* מרכז אנכית */
+    justify-content: center; /* מרכז אופקית */
+    padding: 20px;      /* רווח מהקצוות, חשוב בטלפון */
+    color: #333;        /* צבע הטקסט */
+}
+
+/* הכרטיס הלבן שבמרכז הדף */
+.card {
+    background: #ffffff;
+    border-radius: 20px;     /* פינות מעוגלות */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15); /* צל עדין */
+    padding: 40px 30px;
+    max-width: 480px;        /* לא יהיה רחב מדי במחשב */
+    width: 100%;             /* בטלפון יתפרס על כל הרוחב */
+    text-align: center;      /* יישור טקסט למרכז */
+}
+
+/* התמונה האישית */
+.avatar {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;      /* עיגול */
+    object-fit: cover;       /* התמונה תתאים למסגרת בלי להתעוות */
+    border: 4px solid #fbc2eb;
+    margin-bottom: 20px;
+}
+
+/* הכותרת */
+h1 {
+    font-size: 2.2rem;
+    color: #6a3d9a;
+    margin-bottom: 10px;
+}
+
+/* הפסקה הפותחת */
+.intro {
+    font-size: 1.05rem;
+    line-height: 1.6;        /* רווח בין שורות לקריאות נוחה */
+    margin-bottom: 25px;
+}
+
+/* רשימת התחביבים */
+.hobbies {
+    list-style: none;        /* מסתיר את הנקודות של הרשימה */
+    display: grid;           /* פריסה בטבלה */
+    gap: 12px;               /* רווח בין הפריטים */
+}
+
+/* כל תחביב הוא "כפתור" בצבע עדין */
+.hobbies li {
+    display: flex;           /* אייקון וטקסט בשורה אחת */
+    align-items: center;
+    gap: 15px;
+    background: #f5ecff;
+    padding: 15px 20px;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    transition: transform 0.2s; /* אנימציה קלה במעבר עכבר */
+}
+
+/* אפקט כשמעבירים את העכבר על תחביב (במחשב) */
+.hobbies li:hover {
+    transform: translateY(-3px); /* מזיז למעלה קצת */
+}
+
+.icon {
+    font-size: 1.6rem;       /* גודל האמוג'י */
+}
+
+/* התאמה למסכים צרים (טלפון) */
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.8rem;   /* כותרת קצת יותר קטנה */
+    }
+
+    .card {
+        padding: 30px 20px;  /* פחות רווח פנימי במסך קטן */
+    }
+}
