@@ -3,62 +3,94 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>music creator | מוזיקה לכל</title>
+  <title>Music Creators | מוזיקה לכל</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <a href="#main" class="skip-link">דילוג לתוכן</a>
+
   <header class="site-header">
-    <a href="#top" class="logo">music creator</a>
-    <nav class="site-nav" aria-label="ניווט ראשי">
-      <a href="#topics">נושאים</a>
-      <a href="#about">על האתר</a>
-      <a href="#footer">צור קשר</a>
-    </nav>
+    <div class="container">
+      <a href="index.html" class="logo">Music Creators</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">תפריט</button>
+      <nav id="site-nav" class="site-nav" aria-label="ניווט ראשי">
+        <a href="index.html" aria-current="page">דף הבית</a>
+        <a href="topics.html">מסלולים</a>
+        <a href="register.html">הרשמה</a>
+        <a href="contact.html">צור קשר</a>
+      </nav>
+    </div>
   </header>
 
-  <main id="top">
+  <main id="main">
     <section class="hero">
-      <h1>מוזיקה לכל</h1>
-      <p class="hero-text">
-        למדו כתיבה יצירתית, הלחנה והפקה מוזיקלית, צעד אחר צעד,
-        בלי ניסיון מוקדם וכמעט בלי ציוד.
-      </p>
-      <a href="#topics" class="button">התחילו ללמוד</a>
-    </section>
-
-    <section id="topics" class="topics">
-      <h2>על מה תלמדו</h2>
-      <div class="cards">
-        <article class="card">
-          <h3>כתיבה יצירתית</h3>
-          <p>איך מוצאים רעיון לשיר, בונים טקסט ומעבדים רגש למילים.</p>
-        </article>
-        <article class="card">
-          <h3>הלחנה</h3>
-          <p>מלודיה, הרמוניה וקצב. איך בונים יצירה מוזיקלית משלב לשלב.</p>
-        </article>
-        <article class="card">
-          <h3>הפקה מוזיקלית</h3>
-          <p>הקלטה, עריכה, מיקס ומאסטרינג עם תוכנות נגישות.</p>
-        </article>
-        <article class="card">
-          <h3>כלי נגינה</h3>
-          <p>היכרות עם כלים בסיסיים ודרכים פשוטות להתחיל לנגן ולהלחין.</p>
-        </article>
+      <div class="container">
+        <div>
+          <h1>מוזיקה לכל</h1>
+          <p>
+            למדו כתיבה יצירתית, הלחנה והפקה מוזיקלית, צעד אחר צעד,
+            בלי ניסיון מוקדם וכמעט בלי ציוד.
+          </p>
+          <a href="register.html" class="button">להרשמה</a>
+          <a href="topics.html" class="button" style="margin-right: 12px;">לראות מסלולים</a>
+        </div>
+        <div class="hero-image">
+          <img src="images/hero.svg" alt="איור של תו מוזיקלי וגלי קול על רקע בהיר" width="600" height="420">
+        </div>
       </div>
     </section>
 
-    <section id="about" class="about">
-      <h2>על האתר</h2>
-      <p>
-        music creator הוא מקום ללימוד מוזיקה ליוצרים מכל הרמות.
-        התכנים כתובים בשפה פשוטה, עם תרגילים מעשיים שאפשר לעשות כבר היום.
-      </p>
+    <section class="topics-preview">
+      <div class="container">
+        <h2>על מה תלמדו</h2>
+        <div class="cards">
+          <article class="card">
+            <img src="images/writing.svg" alt="איור של דף כתוב עם עט" width="300" height="220">
+            <h3>כתיבה יצירתית</h3>
+            <p>איך מוצאים רעיון לשיר, בונים טקסט ומעבדים רגש למילים.</p>
+            <a href="topics.html" class="button">לפרטים</a>
+          </article>
+          <article class="card">
+            <img src="images/composition.svg" alt="איור של פסי תווים עם תווים מוזיקליים" width="300" height="220">
+            <h3>הלחנה</h3>
+            <p>מלודיה, הרמוניה וקצב. איך בונים יצירה מוזיקלית משלב לשלב.</p>
+            <a href="topics.html" class="button">לפרטים</a>
+          </article>
+          <article class="card">
+            <img src="images/production.svg" alt="איור של מיקסר עם מחוונים וגלי קול" width="300" height="220">
+            <h3>הפקה מוזיקלית</h3>
+            <p>הקלטה, עריכה, מיקס ומאסטרינג עם תוכנות נגישות.</p>
+            <a href="topics.html" class="button">לפרטים</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about">
+      <div class="container">
+        <h2>על האתר</h2>
+        <div class="card" style="max-width: 700px; margin: 0 auto;">
+          <p>
+            Music Creators הוא מקום ללימוד מוזיקה ליוצרים מכל הרמות.
+            התכנים כתובים בשפה פשוטה, עם תרגילים מעשיים שאפשר לעשות כבר היום.
+          </p>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer id="footer" class="site-footer">
-    <p>music creator &copy; 2026 · מוזיקה לכל</p>
+  <footer class="site-footer">
+    <div class="container">
+      <nav aria-label="ניווט תחתון">
+        <a href="index.html">דף הבית</a>
+        <a href="topics.html">מסלולים</a>
+        <a href="register.html">הרשמה</a>
+        <a href="contact.html">צור קשר</a>
+      </nav>
+      <p>Music Creators &copy; 2026 · מוזיקה לכל</p>
+    </div>
   </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>

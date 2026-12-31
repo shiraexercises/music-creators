@@ -1,3 +1,19 @@
+/* ===== משתנים ===== */
+:root {
+  --bg: #e0e5ec;
+  --text: #2d3748;
+  --muted: #4a5568;
+  --accent: #4c44b8;
+  --shadow-light: #ffffff;
+  --shadow-dark: #a3b1c6;
+  --radius: 20px;
+  --radius-sm: 12px;
+  --raised: 9px 9px 16px var(--shadow-dark), -9px -9px 16px var(--shadow-light);
+  --raised-sm: 5px 5px 10px var(--shadow-dark), -5px -5px 10px var(--shadow-light);
+  --pressed: inset 6px 6px 10px var(--shadow-dark), inset -6px -6px 10px var(--shadow-light);
+}
+
+/* ===== בסיס ===== */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -6,137 +22,405 @@
 
 body {
   font-family: Arial, Helvetica, sans-serif;
-  line-height: 1.6;
-  color: #1f1f2e;
-  background: #f7f5fb;
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--bg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
 }
 
 a {
-  color: inherit;
+  color: var(--accent);
+}
+
+img,
+svg {
+  max-width: 100%;
+  display: block;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -40px;
+  right: 16px;
+  background: var(--bg);
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  z-index: 10;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+.container {
+  width: min(1100px, 90%);
+  margin: 0 auto;
+}
+
+section {
+  padding: 64px 0;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.3;
+}
+
+h2 {
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+/* ===== כפתורים ===== */
+.button,
+button[type="submit"] {
+  display: inline-block;
+  padding: 14px 30px;
+  border: none;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--accent);
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: var(--raised-sm);
+  transition: box-shadow 0.2s ease;
   text-decoration: none;
 }
 
-/* Header */
+.button:hover,
+button[type="submit"]:hover {
+  box-shadow: var(--pressed);
+}
+
+.button:active,
+button[type="submit"]:active {
+  box-shadow: var(--pressed);
+}
+
+/* ===== כותרת ===== */
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--bg);
+  box-shadow: 0 6px 12px var(--shadow-dark);
+}
+
+.site-header .container {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  padding: 16px 5%;
-  background: #1f1f2e;
-  color: #ffffff;
+  padding: 18px 0;
 }
 
 .logo {
-  font-size: 1.4rem;
+  font-size: 1.3rem;
   font-weight: bold;
-  letter-spacing: 0.5px;
+  color: var(--text);
+  text-decoration: none;
+  padding: 10px 18px;
+  border-radius: 999px;
+  box-shadow: var(--raised-sm);
+}
+
+.nav-toggle {
+  display: none;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  box-shadow: var(--raised-sm);
 }
 
 .site-nav {
   display: flex;
-  gap: 20px;
+  gap: 14px;
 }
 
-.site-nav a:hover,
-.site-nav a:focus {
-  color: #c9b6ff;
+.site-nav a {
+  padding: 10px 18px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--raised-sm);
 }
 
-/* Hero */
+.site-nav a[aria-current="page"] {
+  box-shadow: var(--pressed);
+  color: var(--accent);
+}
+
+/* ===== הירו ===== */
 .hero {
-  text-align: center;
-  padding: 90px 5%;
-  background: linear-gradient(135deg, #6a3de8, #b06ab3);
-  color: #ffffff;
+  padding: 72px 0;
+}
+
+.hero .container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
 }
 
 .hero h1 {
   font-size: 2.8rem;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 
-.hero-text {
-  max-width: 640px;
-  margin: 0 auto 28px;
-  font-size: 1.15rem;
+.hero p {
+  color: var(--muted);
+  margin-bottom: 28px;
+  font-size: 1.1rem;
 }
 
-.button {
-  display: inline-block;
-  padding: 12px 28px;
-  border-radius: 999px;
-  background: #ffffff;
-  color: #6a3de8;
-  font-weight: bold;
+.hero-image {
+  padding: 18px;
+  border-radius: var(--radius);
+  box-shadow: var(--raised);
 }
 
-.button:hover,
-.button:focus {
-  background: #efe8ff;
+.hero-image img {
+  border-radius: var(--radius-sm);
 }
 
-/* Sections */
-main section {
-  padding: 60px 5%;
-}
-
-main h2 {
-  text-align: center;
-  font-size: 2rem;
-  margin-bottom: 32px;
-}
-
-/* Cards */
+/* ===== כרטיסים ===== */
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 24px;
-  max-width: 1100px;
-  margin: 0 auto;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 30px;
 }
 
 .card {
-  padding: 28px 24px;
-  background: #ffffff;
-  border-radius: 14px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  padding: 26px;
+  border-radius: var(--radius);
+  background: var(--bg);
+  box-shadow: var(--raised);
+}
+
+.card img {
+  border-radius: var(--radius-sm);
+  margin-bottom: 18px;
+  box-shadow: var(--pressed);
+  padding: 10px;
 }
 
 .card h3 {
+  color: var(--accent);
   margin-bottom: 10px;
-  color: #6a3de8;
 }
 
-/* About */
-.about {
-  background: #ffffff;
+.card p {
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.card .meta {
+  font-size: 0.95rem;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+/* ===== עמוד פנימי: כותרת ===== */
+.page-head {
+  padding: 56px 0 24px;
   text-align: center;
 }
 
-.about p {
-  max-width: 700px;
+.page-head p {
+  color: var(--muted);
+  max-width: 640px;
   margin: 0 auto;
 }
 
-/* Footer */
-.site-footer {
-  padding: 24px 5%;
-  text-align: center;
-  background: #1f1f2e;
-  color: #cfcfdc;
-  font-size: 0.95rem;
+/* ===== טופס ===== */
+.form-card {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 40px;
+  border-radius: var(--radius);
+  box-shadow: var(--raised);
 }
 
-/* Mobile */
-@media (max-width: 600px) {
+.field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 22px;
+}
+
+.field label {
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.field input,
+.field select,
+.field textarea {
+  font: inherit;
+  padding: 14px 16px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: var(--pressed);
+}
+
+.field textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+.field .hint {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.field .error {
+  font-size: 0.9rem;
+  color: #a4262c;
+  margin-top: 6px;
+  display: none;
+}
+
+.field.invalid input,
+.field.invalid select,
+.field.invalid textarea {
+  outline: 2px solid #a4262c;
+}
+
+.field.invalid .error {
+  display: block;
+}
+
+.checkbox {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.checkbox input {
+  width: 20px;
+  height: 20px;
+}
+
+.form-message {
+  margin-top: 18px;
+  padding: 14px 18px;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--pressed);
+  display: none;
+}
+
+.form-message.show {
+  display: block;
+}
+
+.form-card button[type="submit"] {
+  width: 100%;
+  margin-top: 8px;
+}
+
+/* ===== יצירת קשר ===== */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 36px;
+  align-items: start;
+}
+
+.info-card {
+  padding: 32px;
+  border-radius: var(--radius);
+  box-shadow: var(--raised);
+}
+
+.info-card p {
+  margin-bottom: 14px;
+  color: var(--muted);
+}
+
+/* ===== פוטר ===== */
+.site-footer {
+  margin-top: 40px;
+  padding: 36px 0;
+  text-align: center;
+  color: var(--muted);
+  box-shadow: 0 -6px 12px var(--shadow-dark);
+}
+
+.site-footer nav {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+/* ===== רספונסיביות ===== */
+@media (max-width: 800px) {
+  .hero .container,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
   .hero h1 {
-    font-size: 2.1rem;
+    font-size: 2.2rem;
+  }
+
+  .nav-toggle {
+    display: inline-block;
+  }
+
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 5%;
+    left: 5%;
+    flex-direction: column;
+    padding: 18px;
+    border-radius: var(--radius);
+    background: var(--bg);
+    box-shadow: var(--raised);
+    margin-top: 10px;
   }
 
   .site-header {
-    justify-content: center;
-    text-align: center;
+    position: sticky;
+  }
+
+  .site-nav.open {
+    display: flex;
+  }
+
+  .site-header .container {
+    position: relative;
+  }
+
+  .form-card {
+    padding: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
   }
 }

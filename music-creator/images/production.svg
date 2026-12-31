@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220" role="img" aria-label="איור של מיקסר עם מחוונים וגלי קול">
+  <rect width="300" height="220" rx="28" fill="#e0e5ec"/>
+  <rect x="50" y="50" width="200" height="120" rx="24" fill="#e0e5ec"/>
+  <g>
+    <line x1="90" y1="80" x2="90" y2="140" stroke="#a3b1c6" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="90" cy="105" r="9" fill="#6c63ff"/>
+    <line x1="150" y1="80" x2="150" y2="140" stroke="#a3b1c6" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="150" cy="120" r="9" fill="#6c63ff"/>
+    <line x1="210" y1="80" x2="210" y2="140" stroke="#a3b1c6" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="210" cy="95" r="9" fill="#b57edc"/>
+  </g>
+</svg>

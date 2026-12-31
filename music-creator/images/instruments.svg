@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220" role="img" aria-label="איור של גיטרה וקלידים">
+  <rect width="300" height="220" rx="28" fill="#e0e5ec"/>
+  <g transform="translate(60 40) rotate(-20 40 70)">
+    <rect x="30" y="0" width="16" height="110" rx="6" fill="#a3b1c6"/>
+    <ellipse cx="38" cy="130" rx="38" ry="34" fill="#6c63ff"/>
+    <ellipse cx="38" cy="112" rx="12" ry="8" fill="#e0e5ec"/>
+  </g>
+  <rect x="150" y="120" width="110" height="60" rx="10" fill="#e0e5ec"/>
+  <g fill="#ffffff" stroke="#a3b1c6" stroke-width="1.5">
+    <rect x="156" y="126" width="14" height="48"/>
+    <rect x="174" y="126" width="14" height="48"/>
+    <rect x="192" y="126" width="14" height="48"/>
+    <rect x="210" y="126" width="14" height="48"/>
+    <rect x="228" y="126" width="14" height="48"/>
+  </g>
+  <g fill="#2d3748">
+    <rect x="171" y="126" width="8" height="28"/>
+    <rect x="207" y="126" width="8" height="28"/>
+    <rect x="225" y="126" width="8" height="28"/>
+  </g>
+</svg>

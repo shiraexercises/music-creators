@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>צור קשר | Music Creators</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">דילוג לתוכן</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="logo">Music Creators</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">תפריט</button>
+      <nav id="site-nav" class="site-nav" aria-label="ניווט ראשי">
+        <a href="index.html">דף הבית</a>
+        <a href="topics.html">מסלולים</a>
+        <a href="register.html">הרשמה</a>
+        <a href="contact.html" aria-current="page">צור קשר</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-head">
+      <div class="container">
+        <h1>צור קשר</h1>
+        <p>שאלה על מסלול, על הרשמה או על התכנים? כתבו לנו.</p>
+      </div>
+    </div>
+
+    <section>
+      <div class="container contact-grid">
+        <aside class="info-card" aria-label="פרטי קשר">
+          <h3>פרטים</h3>
+          <p>אימייל: <a href="mailto:hello@example.com">hello@example.com</a></p>
+          <p>שעות מענה: ימים א׳-ה׳, 9:00-17:00</p>
+          <p>אנחנו עונים לפניות בתוך 2 ימי עסקים.</p>
+        </aside>
+
+        <form class="form-card" data-validate novalidate>
+          <div class="field">
+            <label for="c-name">שם</label>
+            <input id="c-name" name="name" type="text" required autocomplete="name">
+            <span class="error" aria-live="polite"></span>
+          </div>
+
+          <div class="field">
+            <label for="c-email">אימייל</label>
+            <input id="c-email" name="email" type="email" required autocomplete="email">
+            <span class="error" aria-live="polite"></span>
+          </div>
+
+          <div class="field">
+            <label for="c-subject">נושא</label>
+            <select id="c-subject" name="subject" required>
+              <option value="">בחרו נושא</option>
+              <option value="track">שאלה על מסלול</option>
+              <option value="register">בעיה בהרשמה</option>
+              <option value="other">אחר</option>
+            </select>
+            <span class="error" aria-live="polite"></span>
+          </div>
+
+          <div class="field">
+            <label for="c-message">הודעה</label>
+            <textarea id="c-message" name="message" required></textarea>
+            <span class="error" aria-live="polite"></span>
+          </div>
+
+          <button type="submit">שליחת הודעה</button>
+          <p class="form-message" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <nav aria-label="ניווט תחתון">
+        <a href="index.html">דף הבית</a>
+        <a href="topics.html">מסלולים</a>
+        <a href="register.html">הרשמה</a>
+        <a href="contact.html">צור קשר</a>
+      </nav>
+      <p>Music Creators &copy; 2026 · מוזיקה לכל</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

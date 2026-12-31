@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220" role="img" aria-label="איור של פסי תווים עם תווים מוזיקליים">
+  <rect width="300" height="220" rx="28" fill="#e0e5ec"/>
+  <g stroke="#a3b1c6" stroke-width="3">
+    <line x1="40" y1="70" x2="260" y2="70"/>
+    <line x1="40" y1="90" x2="260" y2="90"/>
+    <line x1="40" y1="110" x2="260" y2="110"/>
+    <line x1="40" y1="130" x2="260" y2="130"/>
+    <line x1="40" y1="150" x2="260" y2="150"/>
+  </g>
+  <ellipse cx="90" cy="140" rx="11" ry="8" fill="#6c63ff" transform="rotate(-15 90 140)"/>
+  <rect x="99" y="90" width="4" height="52" fill="#6c63ff"/>
+  <ellipse cx="150" cy="110" rx="11" ry="8" fill="#6c63ff" transform="rotate(-15 150 110)"/>
+  <rect x="159" y="60" width="4" height="52" fill="#6c63ff"/>
+  <ellipse cx="210" cy="90" rx="11" ry="8" fill="#b57edc" transform="rotate(-15 210 90)"/>
+  <rect x="219" y="40" width="4" height="52" fill="#b57edc"/>
+</svg>
