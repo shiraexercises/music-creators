@@ -14,7 +14,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 12px;
+  padding: 10px;
   background: #0d0221;
   color: #0ff;
   font-family: "Courier New", Courier, monospace;
@@ -39,29 +39,52 @@ body::after {
 .game-wrap {
   text-align: center;
   width: 100%;
-  max-width: 720px;
+  max-width: 760px;
 }
 
 .title {
   font-size: clamp(32px, 6vw, 48px);
   letter-spacing: 6px;
-  margin: 0 0 12px;
+  margin: 0 0 8px;
   color: #ff2e88;
   text-shadow: 0 0 8px #ff2e88, 0 0 20px #ff2e88;
 }
 
-.layout {
-  display: flex;
-  gap: 24px;
-  align-items: flex-start;
-  justify-content: center;
+/* כפתור התחלה יחיד, בוורוד כמו הכותרת */
+.start-btn {
+  width: auto;
+  padding: 8px 36px;
+  margin: 0 0 10px;
+  font-size: 20px;
+  color: #fff;
+  background: #ff2e88;
+  border: 3px solid #fff;
+  box-shadow: 0 0 14px rgba(255, 46, 136, 0.8), 4px 4px 0 #7a0a40;
 }
 
-/* הלוח מתכווץ לפי גובה ורוחב המסך, ושומר על יחס 1:2 */
+.start-btn:hover {
+  background: #ff5ca6;
+}
+
+.start-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 14px rgba(255, 46, 136, 0.8), 2px 2px 0 #7a0a40;
+}
+
+/* הלוח הגדול בצד, והמסכים הקטנים לידו */
+.layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 16px;
+}
+
+/* הלוח גדול ככל האפשר, ושומר על יחס 1:2 */
 .board-wrap {
   position: relative;
-  width: min(300px, calc(100vw - 260px), calc((100vh - 200px) / 2));
-  width: min(300px, calc(100vw - 260px), calc((100dvh - 200px) / 2));
+  width: min(560px, calc(100vw - 230px), calc((100vh - 170px) / 2));
+  width: min(560px, calc(100vw - 230px), calc((100dvh - 170px) / 2));
   min-width: 150px;
 }
 
@@ -74,71 +97,77 @@ body::after {
   box-shadow: 0 0 18px rgba(255, 46, 136, 0.6);
 }
 
-.overlay {
-  position: absolute;
-  inset: 0;
+/* שני המסכים הקטנים, אחד מעל השני לצד הלוח */
+.info {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(5, 1, 16, 0.55);
+  flex-direction: column;
+  gap: 12px;
+  width: 150px;
 }
 
-.overlay[hidden] {
-  display: none;
-}
-
-.overlay button {
-  width: auto;
-  padding: 14px 32px;
-  font-size: 24px;
-}
-
-.panel {
-  width: 180px;
-  padding: 16px;
-  border: 4px solid #0ff;
-  box-shadow: 0 0 14px rgba(0, 255, 255, 0.5);
+.box {
+  padding: 8px 10px;
+  border: 2px solid #0ff;
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.4);
   background: rgba(5, 1, 16, 0.85);
+}
+
+.score-box {
   text-align: right;
 }
 
 .stat {
-  font-size: 18px;
-  margin-bottom: 12px;
+  font-size: 13px;
   color: #ffea00;
   text-shadow: 0 0 6px #ffea00;
+  margin-bottom: 6px;
 }
 
 .stat span {
-  display: block;
-  font-size: 26px;
+  font-size: 18px;
   color: #fff;
   text-shadow: none;
+  margin-right: 4px;
 }
 
 .next-box {
-  margin: 18px 0;
+  border-color: #b388ff;
+  box-shadow: 0 0 10px rgba(179, 136, 255, 0.4);
   text-align: center;
 }
 
 .next-box p {
   margin: 0 0 6px;
-  font-size: 18px;
+  font-size: 13px;
   color: #ffea00;
 }
 
 #next {
   display: block;
   margin: 0 auto;
-  width: 120px;
-  height: 120px;
+  width: 90px;
+  height: 90px;
   background: #050110;
-  border: 2px solid #b388ff;
+}
+
+.msg {
+  flex: 1 1 100%;
+  min-height: 0;
+  margin: 0;
+  text-align: center;
+  font-size: 14px;
+  color: #ff9100;
+  text-shadow: 0 0 6px #ff9100;
+}
+
+.msg:empty {
+  display: none;
 }
 
 .help {
-  font-size: 14px;
-  line-height: 1.8;
+  flex: 1 1 100%;
+  margin: 0;
+  font-size: 12px;
   color: #b388ff;
   text-align: center;
 }
@@ -164,22 +193,13 @@ button:active {
   box-shadow: 2px 2px 0 #ff2e88;
 }
 
-.msg {
-  min-height: 48px;
-  margin: 12px 0 0;
-  text-align: center;
-  font-size: 16px;
-  color: #ff9100;
-  text-shadow: 0 0 6px #ff9100;
-}
-
-/* כפתורי מגע: מוצגים רק במסכים קטנים / מגע */
+/* כפתורי מגע: מוצגים רק במסכי מגע */
 .touch-controls {
   display: none;
   grid-template-columns: repeat(4, 1fr);
   gap: 8px;
-  width: min(300px, 90vw);
-  margin: 16px auto 0;
+  width: min(560px, 92vw);
+  margin: 10px auto 0;
 }
 
 .touch-controls button {
@@ -190,21 +210,19 @@ button:active {
   -webkit-user-select: none;
 }
 
-/* מסך צר (טלפון): הפאנל והכפתורים מתחת ללוח */
+/* מסך צר (טלפון): המסכים הקטנים מתחת ללוח */
 @media (max-width: 480px) {
-  .layout {
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
-  }
-
   .board-wrap {
-    width: min(300px, 80vw, calc((100vh - 200px) / 2));
-    width: min(300px, 80vw, calc((100dvh - 200px) / 2));
+    width: min(560px, 92vw, calc((100dvh - 330px) / 2));
   }
 
-  .panel {
-    width: min(300px, 90vw);
+  .info {
+    flex-direction: row;
+    width: min(560px, 92vw);
+  }
+
+  .box {
+    flex: 1;
   }
 }
 
@@ -219,9 +237,14 @@ button:active {
   }
 }
 
-@media (max-height: 560px) and (orientation: landscape) {
+/* מסך נמוך: הכותרת והמרווחים קטנים יותר */
+@media (max-height: 560px) {
   .title {
     font-size: 24px;
+    margin-bottom: 4px;
+  }
+
+  .start-btn {
     margin-bottom: 6px;
   }
 }

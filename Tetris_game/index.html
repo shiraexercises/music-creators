@@ -8,35 +8,30 @@
   </head>
   <body>
     <main class="game-wrap">
-      <h1 class="title">טטריס</h1>
+      <h1 class="title">Tetris</h1>
+
+      <button id="start" class="start-btn" type="button">התחל</button>
 
       <div class="layout">
         <div class="board-wrap">
           <canvas id="board" width="300" height="600" aria-label="לוח המשחק"></canvas>
-          <div id="overlay" class="overlay">
-            <button id="overlay-start" type="button">התחל</button>
-          </div>
         </div>
 
-        <aside class="panel">
-          <div class="stats">
+        <div class="info">
+          <section class="box score-box">
             <div class="stat">ניקוד <span id="score">0</span></div>
             <div class="stat">שלב <span id="level">1</span></div>
             <div class="stat">שורות <span id="lines">0</span></div>
-          </div>
+          </section>
 
-          <div class="next-box">
+          <section class="box next-box">
             <p>הבאה</p>
             <canvas id="next" width="120" height="120"></canvas>
-          </div>
+          </section>
+        </div>
 
-          <p class="help">
-            ← → הזזה · ↑ סיבוב · ↓ האצה · P הפסקה
-          </p>
-
-          <button id="start" type="button">התחל</button>
-          <p id="msg" class="msg"></p>
-        </aside>
+        <p id="msg" class="msg"></p>
+        <p class="help">← → הזזה · ↑ סיבוב · ↓ האצה · P הפסקה</p>
       </div>
 
       <div class="touch-controls" aria-label="כפתורי מגע">
@@ -106,8 +101,6 @@ const levelEl = document.getElementById("level");
 const linesEl = document.getElementById("lines");
 const msgEl = document.getElementById("msg");
 const startBtn = document.getElementById("start");
-const overlay = document.getElementById("overlay");
-const overlayBtn = document.getElementById("overlay-start");
 
 let board = [];
 let cur = null;
@@ -278,15 +271,16 @@ function draw() {
   }
 }
 
-// מציג את כפתור ההתחלה על הלוח כשהמשחק לא רץ
+// טקסט הכפתור העליון לפי מצב המשחק
 function syncOverlay() {
-  overlay.hidden = state === "playing";
   if (state === "paused") {
-    overlayBtn.textContent = "המשך";
+    startBtn.textContent = "המשך";
   } else if (state === "over") {
-    overlayBtn.textContent = "משחק חדש";
+    startBtn.textContent = "משחק חדש";
+  } else if (state === "idle") {
+    startBtn.textContent = "התחל";
   } else {
-    overlayBtn.textContent = "התחל";
+    startBtn.textContent = "התחל מחדש";
   }
 }
 
@@ -376,8 +370,8 @@ document.addEventListener("keyup", (e) => {
   if (e.key === "ArrowDown") softDrop = false;
 });
 
-startBtn.addEventListener("click", startGame);
-overlayBtn.addEventListener("click", () => {
+// כפתור אחד: מתחיל, מחדש, או ממשיך אחרי השהיה
+startBtn.addEventListener("click", () => {
   if (state === "paused") {
     togglePause();
   } else {
