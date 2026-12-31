@@ -218,17 +218,48 @@ button[type="submit"]:active {
   margin-bottom: 18px;
 }
 
-.hero h1 span {
+.hero h1 .brand,
+.hero h1 .hero-sub {
+  display: block;
+  text-align: center;
   background: var(--grad);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
+.hero h1 .brand {
+  font-size: 3.8rem;
+  line-height: 1.1;
+}
+
+.hero h1 .hero-sub {
+  font-size: 1.4rem;
+  font-weight: 900;
+  margin-top: 8px;
+}
+
+@media (max-width: 800px) {
+  .hero h1 .brand {
+    font-size: 2.8rem;
+  }
+
+  .hero h1 .hero-sub {
+    font-size: 1.2rem;
+  }
+}
+
 .hero p {
   color: var(--text-soft);
   margin-bottom: 26px;
   font-size: 1.1rem;
+}
+
+.hero .hero-kicker {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: var(--text);
+  margin-bottom: 10px;
 }
 
 .prompt-box {
