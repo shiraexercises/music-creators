@@ -26,16 +26,20 @@
     <section class="hero">
       <div class="container">
         <div>
-          <h1>מוזיקה לכל</h1>
+          <h1>מוזיקה לכל. <span>צרו את היצירה שלכם.</span></h1>
           <p>
             למדו כתיבה יצירתית, הלחנה והפקה מוזיקלית, צעד אחר צעד,
             בלי ניסיון מוקדם וכמעט בלי ציוד.
           </p>
-          <a href="register.html" class="button">להרשמה</a>
-          <a href="topics.html" class="button" style="margin-right: 12px;">לראות מסלולים</a>
+          <form class="prompt-box" action="register.html" method="get">
+            <label for="prompt" class="visually-hidden">מה תרצו ללמוד היום?</label>
+            <input id="prompt" name="topic" type="text" placeholder="מה תרצו ללמוד היום? כתיבה, הלחנה או הפקה">
+            <button type="submit" class="button">להתחיל</button>
+          </form>
+          <a href="topics.html" class="button ghost">לראות את כל המסלולים</a>
         </div>
         <div class="hero-image">
-          <img src="images/hero.svg" alt="איור של תו מוזיקלי וגלי קול על רקע בהיר" width="600" height="420">
+          <img src="images/hero.svg" alt="עיצוב אלבום כהה עם גלי קול צבעוניים ותו מוזיקלי" width="600" height="420">
         </div>
       </div>
     </section>
